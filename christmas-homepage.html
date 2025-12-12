@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크리스마스의 마법 ✨ Magical Christmas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --christmas-red: #C41E3A;
+            --deep-green: #0F5132;
+            --forest-green: #165B33;
+            --gold: #D4AF37;
+            --cream: #FFF8E7;
+            --snow-white: #FFFAFA;
+            --warm-brown: #8B4513;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(180deg, #0a1128 0%, #1a2332 50%, #2d3e50 100%);
+            color: var(--snow-white);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">❄️</text></svg>'), auto;
+        }
+
+        /* Snowfall animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .tree-container {
+            position: relative;
+            margin-bottom: 3rem;
+            animation: treeAppear 1.5s ease-out;
+        }
+
+        @keyframes treeAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .tree {
+            font-size: 15rem;
+            line-height: 0.8;
+            text-align: center;
+            position: relative;
+            filter: drop-shadow(0 0 30px rgba(15, 81, 50, 0.6));
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        .ornament {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .ornament:nth-child(1) { top: 15%; left: 45%; animation-delay: 0s; }
+        .ornament:nth-child(2) { top: 30%; left: 35%; animation-delay: 0.3s; }
+        .ornament:nth-child(3) { top: 30%; right: 35%; animation-delay: 0.6s; }
+        .ornament:nth-child(4) { top: 50%; left: 25%; animation-delay: 0.9s; }
+        .ornament:nth-child(5) { top: 50%; right: 25%; animation-delay: 1.2s; }
+        .ornament:nth-child(6) { top: 70%; left: 20%; animation-delay: 1.5s; }
+        .ornament:nth-child(7) { top: 70%; right: 20%; animation-delay: 1.8s; }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFD700 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-style: italic;
+            color: var(--cream);
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(196, 30, 58, 0.1) 50%, transparent 100%);
+            position: relative;
+        }
+
+        .countdown-section::before,
+        .countdown-section::after {
+            content: '❅';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            color: var(--snow-white);
+        }
+
+        .countdown-section::before {
+            top: 2rem;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .countdown-section::after {
+            bottom: 2rem;
+            right: 5%;
+            animation: float 6s ease-in-out infinite 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .countdown-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .countdown-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.2) 0%, rgba(15, 81, 50, 0.2) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { transform: rotate(360deg); }
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .countdown-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--snow-white);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--cream);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Traditions Section */
+        .traditions {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 81, 50, 0.15) 50%, transparent 100%);
+        }
+
+        .traditions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .traditions h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 700;
+        }
+
+        .traditions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .tradition-card {
+            background: linear-gradient(135deg, rgba(255, 248, 231, 0.05) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tradition-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tradition-card:hover::before {
+            left: 100%;
+        }
+
+        .tradition-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .tradition-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tradition-card:nth-child(1) .tradition-icon { animation-delay: 0s; }
+        .tradition-card:nth-child(2) .tradition-icon { animation-delay: 0.2s; }
+        .tradition-card:nth-child(3) .tradition-icon { animation-delay: 0.4s; }
+
+        .tradition-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .tradition-card p {
+            color: var(--cream);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Wishes Section */
+        .wishes {
+            padding: 6rem 2rem;
+            background: radial-gradient(ellipse at center, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+        }
+
+        .wishes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .wishes h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .wish-message {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            line-height: 1.8;
+            color: var(--cream);
+            font-style: italic;
+            margin-bottom: 3rem;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .wish-message::before,
+        .wish-message::after {
+            content: '❝';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .wish-message::before {
+            top: -1rem;
+            left: 0;
+        }
+
+        .wish-message::after {
+            content: '❞';
+            bottom: -2rem;
+            right: 0;
+        }
+
+        .decorative-line {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2rem auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 17, 40, 0.5) 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-icons {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-icons span {
+            display: inline-block;
+            animation: wiggle 1s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .footer-icons span:nth-child(1) { animation-delay: 0s; }
+        .footer-icons span:nth-child(2) { animation-delay: 0.2s; }
+        .footer-icons span:nth-child(3) { animation-delay: 0.4s; }
+        .footer-icons span:nth-child(4) { animation-delay: 0.6s; }
+        .footer-icons span:nth-child(5) { animation-delay: 0.8s; }
+
+        footer p {
+            color: var(--cream);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tree {
+                font-size: 10rem;
+            }
+
+            .ornament {
+                font-size: 1.5rem;
+            }
+
+            .traditions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Music button */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--christmas-red), var(--deep-green));
+            border: 2px solid var(--gold);
+            color: var(--snow-white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .music-toggle.playing {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowfall -->
+    <div id="snowfall"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="tree-container">
+            <div class="tree">🎄</div>
+            <div class="ornament">🔴</div>
+            <div class="ornament">🔵</div>
+            <div class="ornament">🟡</div>
+            <div class="ornament">⭐</div>
+            <div class="ornament">🎁</div>
+            <div class="ornament">🔔</div>
+            <div class="ornament">✨</div>
+        </div>
+        
+        <h1>메리 크리스마스</h1>
+        <p>따뜻한 사랑과 기쁨이 가득한 성탄절을 맞이하여<br>당신과 당신의 가족에게 행복이 함께 하시길 바랍니다</p>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section">
+        <div class="countdown-container">
+            <h2>🎅 크리스마스까지 남은 시간</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">일</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">시간</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">분</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">초</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditions Section -->
+    <section class="traditions">
+        <div class="traditions-container">
+            <h2>🎁 크리스마스 전통</h2>
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <span class="tradition-icon">🎄</span>
+                    <h3>크리스마스 트리</h3>
+                    <p>가족이 함께 장식하는 크리스마스 트리는 생명과 희망을 상징합니다. 반짝이는 조명과 알록달록한 장식으로 가득한 트리 아래에서 선물을 나누는 전통이 있습니다.</p>
+                </div>
+                <div class="tradition-card">
+                    <span class="tradition-icon">🎅</span>
+                    <h3>산타클로스</h3>
+                    <p>착한 아이들에게 선물을 전하는 산타클로스의 전설. 빨간 옷을 입은 할아버지가 루돌프가 끄는 썰매를 타고 전 세계를 여행하며 기쁨을 선사합니다.</p>
+                </div>
+                <div class="tradition-card">
+                    <span class="tradition-icon">🍪</span>
+                    <h3>크리스마스 음식</h3>
+                    <p>진저브레드 쿠키, 핫초코, 칠면조 구이... 온 가족이 모여 함께 나누는 특별한 음식들. 달콤한 향기가 가득한 주방에서 만들어지는 사랑의 맛입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section class="wishes">
+        <div class="wishes-container">
+            <h2>✨ 크리스마스의 기적</h2>
+            <div class="decorative-line"></div>
+            <p class="wish-message">
+                크리스마스는 단순한 날짜가 아닌 마음의 계절입니다.<br>
+                사랑하는 사람들과 함께하는 시간, 따뜻한 미소와 포옹,<br>
+                그리고 서로를 향한 감사와 축복...<br><br>
+                이 특별한 날, 당신의 모든 소망이 이루어지고<br>
+                행복이 가득하기를 진심으로 기원합니다.
+            </p>
+            <div class="decorative-line"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-icons">
+            <span>🎁</span>
+            <span>⭐</span>
+            <span>🎄</span>
+            <span>🔔</span>
+            <span>❄️</span>
+        </div>
+        <p>행복한 크리스마스 되세요 · Merry Christmas 2024</p>
+    </footer>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" onclick="toggleMusic()" title="배경음악">
+        🎵
+    </button>
+
+    <script>
+        // Snowfall effect
+        function createSnowflake() {
+            const snowfall = document.getElementById('snowfall');
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = ['❅', '❆', '❄'][Math.floor(Math.random() * 3)];
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+            
+            snowfall.appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        // Create snowflakes periodically
+        setInterval(createSnowflake, 200);
+
+        // Countdown timer
+        function updateCountdown() {
+            const christmas = new Date('December 25, 2024 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = christmas - now;
+
+            if (distance < 0) {
+                // If Christmas has passed, count to next year
+                const nextChristmas = new Date('December 25, 2025 00:00:00').getTime();
+                const nextDistance = nextChristmas - now;
+                updateCountdownDisplay(nextDistance);
+            } else {
+                updateCountdownDisplay(distance);
+            }
+        }
+
+        function updateCountdownDisplay(distance) {
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Update countdown every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Music toggle (placeholder - would need actual audio file)
+        let musicPlaying = false;
+        function toggleMusic() {
+            const button = document.querySelector('.music-toggle');
+            musicPlaying = !musicPlaying;
+            
+            if (musicPlaying) {
+                button.classList.add('playing');
+                button.textContent = '🎶';
+                // Here you would play actual Christmas music
+                console.log('Music playing...');
+            } else {
+                button.classList.remove('playing');
+                button.textContent = '🎵';
+                // Here you would pause the music
+                console.log('Music paused');
+            }
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Interactive tradition cards
+        document.querySelectorAll('.tradition-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
